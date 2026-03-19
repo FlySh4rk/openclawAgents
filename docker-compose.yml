@@ -1,0 +1,21 @@
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    ports:
+      - "18789:18789"
+    environment:
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN:-change-this-token}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - openclaw_state:/home/node/.openclaw
+    networks:
+      - ai-platform-net
+
+networks:
+  ai-platform-net:
+    name: ai-platform-net
+
+volumes:
+  openclaw_state:
